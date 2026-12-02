@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Post an Ad{% endblock %}{% block content %}<div class="formwrap wide"><small>REACH YOUR BUYERS</small><h1>Post an advertisement</h1><form method="post" class="form">
+<label>Title<input name="title" maxlength="150" required></label><label>Category<select name="category_id" required><option value="">Choose category</option>{% for c in categories %}<option value="{{ c.category_id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<div class="twocol"><label>Price (₹)<input type="number" name="price" min="0" step=".01" required></label><label>Location<input name="location" required></label></div>
+<label>Description<textarea name="description" rows="5" required></textarea></label><div class="twocol"><label>Contact<input name="contact" required></label><label>Image URL (optional)<input type="url" name="image_url"></label></div><button>Publish advertisement</button></form></div>{% endblock %}
